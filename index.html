@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Android Classic</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;700;800&family=Open+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: a 2009 phone UI turned into a page. Grey glossy title bars head each section,
+   charcoal striped ground, Android green for identity, Android 1.x orange for focus. Dark by design. */
+:root {
+  --ground: #16171a;
+  --ground-2: #202126;
+  --bar-top: #6a6b72;
+  --bar-bottom: #2c2d32;
+  --ink: #eceef2;
+  --ink-dim: #a3a7b0;
+  --droid: #a4c639;
+  --droid-deep: #6f8f16;
+  --focus: #ffa014;
+  --line: rgba(255,255,255,.09);
+  --f-display: "Exo 2", "Trebuchet MS", system-ui, sans-serif;
+  --f-body: "Open Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background-color: var(--ground);
+  background-image: repeating-linear-gradient(135deg, transparent 0 9px, rgba(255,255,255,.022) 9px 12px);
+  color: var(--ink);
+  font: 16px/1.6 var(--f-body);
+}
+a { color: var(--droid); }
+img { max-width: 100%; display: block; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+/* status bar strip, like the top of an old Android screen */
+.status {
+  background: linear-gradient(#3a3b40, #121214);
+  border-bottom: 1px solid #000;
+  font: 600 12px/1 var(--f-mono);
+  color: var(--ink-dim);
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.status .wrap { display: flex; justify-content: space-between; padding-block: 7px; }
+.status b { color: var(--ink); font-weight: 600; }
+
+/* hero */
+.hero { padding-block: 64px 40px; }
+.hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; }
+.eyebrow { font: 700 12px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--droid); }
+h1 { font: 800 clamp(44px, 7vw, 84px)/0.95 var(--f-display); margin: 14px 0 18px; letter-spacing: -.01em; text-wrap: balance; }
+h1 .g { color: var(--droid); }
+h1 .l { font-weight: 500; color: var(--ink); }
+.lede { font-size: 19px; color: var(--ink-dim); max-width: 34em; margin: 0 0 28px; }
+.lede strong { color: var(--ink); font-weight: 600; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  font: 700 17px/1 var(--f-display); text-decoration: none; color: #111;
+  padding: 16px 26px; border-radius: 999px;
+  background: linear-gradient(#c3e163, var(--droid) 48%, var(--droid-deep));
+  border: 1px solid #d9f08a; box-shadow: 0 6px 18px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.6);
+}
+.btn.ghost { color: var(--ink); background: linear-gradient(#55565d, #2b2c31); border-color: rgba(255,255,255,.2); box-shadow: 0 6px 18px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.18); }
+.btn:hover, .btn:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--focus), 0 6px 18px rgba(0,0,0,.45); }
+.meta { font: 13px/1.4 var(--f-mono); color: var(--ink-dim); margin-top: 16px; }
+.hero-shot { justify-self: center; position: relative; }
+.hero-shot img { width: min(330px, 100%); border-radius: 36px; border: 8px solid #0b0b0d; box-shadow: 0 30px 60px rgba(0,0,0,.6), 0 0 0 1px #3a3b42; }
+.hero-shot::after { content: ""; position: absolute; inset: auto -30px -40px -30px; height: 80px; background: radial-gradient(closest-side, rgba(164,198,57,.25), transparent); z-index: -1; }
+
+/* section title bar: the grey glossy bar every 1.x app had */
+section { padding-block: 28px; }
+.bar {
+  background: linear-gradient(var(--bar-top), var(--bar-bottom));
+  border: 1px solid #000; border-top-color: #8a8b92; border-radius: 10px;
+  padding: 10px 18px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+.bar h2 { font: 700 22px/1.2 var(--f-display); margin: 0; text-shadow: 0 1px 0 #000; }
+.bar span { font: 12px/1 var(--f-mono); color: #d7d9de; letter-spacing: .06em; }
+
+/* versions: version number + codename + API level, as on the launcher tabs */
+.versions { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+.ver { background: var(--ground-2); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+.ver img { aspect-ratio: 2 / 3; object-fit: cover; object-position: top; width: 100%; background: #000; }
+.ver .cap { padding: 12px 14px 14px; display: grid; gap: 2px; }
+.ver .num { font: 800 26px/1 var(--f-display); }
+.ver .code { font-weight: 600; color: var(--droid); }
+.ver .small { font: 12px/1.4 var(--f-mono); color: var(--ink-dim); font-variant-numeric: tabular-nums; }
+
+/* features */
+.features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.feat { background: var(--ground-2); border: 1px solid var(--line); border-radius: 14px; padding: 18px 18px 20px; }
+.feat h3 { font: 700 18px/1.25 var(--f-display); margin: 0 0 6px; display: flex; align-items: center; gap: 10px; }
+.feat h3 i { width: 10px; height: 10px; border-radius: 50%; background: var(--droid); box-shadow: 0 0 10px var(--droid); flex: none; }
+.feat p { margin: 0; color: var(--ink-dim); font-size: 15px; }
+
+/* display modes + gallery */
+.gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; align-items: start; }
+.shot { margin: 0; background: var(--ground-2); border: 1px solid var(--line); border-radius: 14px; padding: 10px; }
+.shot img { border-radius: 8px; width: 100%; }
+.shot figcaption { font-size: 14px; color: var(--ink-dim); padding: 10px 4px 2px; }
+.shot figcaption b { color: var(--ink); display: block; font-family: var(--f-display); font-size: 16px; }
+.wide { grid-column: span 2; }
+
+/* how it works */
+.how { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+.how p { color: var(--ink-dim); margin: 0 0 14px; max-width: 60ch; }
+.how p strong { color: var(--ink); }
+.term {
+  background: #050605; border: 1px solid #2c3a14; border-radius: 12px; padding: 16px 18px;
+  font: 13px/1.6 var(--f-mono); color: var(--droid); overflow-x: auto; white-space: pre; margin: 0;
+}
+.term .dim { color: #5f7a1c; }
+
+/* install steps: a real sequence, so they are numbered */
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; counter-reset: s; list-style: none; padding: 0; margin: 0; }
+.steps li { background: var(--ground-2); border: 1px solid var(--line); border-radius: 14px; padding: 18px; counter-increment: s; }
+.steps li::before {
+  content: counter(s); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%;
+  font: 800 16px/1 var(--f-display); color: #111; margin-bottom: 10px;
+  background: linear-gradient(#ffd27a, var(--focus));
+}
+.steps h3 { font: 700 17px/1.3 var(--f-display); margin: 0 0 4px; }
+.steps p { margin: 0; color: var(--ink-dim); font-size: 15px; }
+code { font-family: var(--f-mono); font-size: .9em; background: #0d0e10; border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; }
+
+.note { border: 1px solid rgba(255,160,20,.35); background: rgba(255,160,20,.07); border-radius: 12px; padding: 14px 18px; color: var(--ink-dim); font-size: 14px; }
+.note strong { color: var(--focus); }
+footer { padding-block: 40px 56px; color: var(--ink-dim); font-size: 13px; border-top: 1px solid var(--line); margin-top: 28px; }
+footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+@media (max-width: 900px) {
+  .hero .wrap, .how { grid-template-columns: 1fr; }
+  .versions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .features, .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .versions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .features, .steps, .gallery { grid-template-columns: 1fr; }
+  .wide { grid-column: auto; }
+  .hero { padding-block: 36px 20px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-shot img { animation: rise .8s ease-out both; }
+  @keyframes rise { from { transform: translateY(14px); } to { transform: none; } }
+}
+</style>
+</head>
+<body>
+
+<div class="status"><div class="wrap"><span>android classic · v1.0</span><span><b>2007 → 2010</b> · ARMv5TE</span></div></div>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">iPhone · Mac · Raspberry Pi</div>
+      <h1><span class="g">android</span> <span class="l">classic</span></h1>
+      <p class="lede">The first releases of Android, running on your iPhone. From the <strong>m3 beta of November 2007</strong> to <strong>2.2 Froyo</strong>, booted from Google's original system images inside an emulator written from scratch.</p>
+      <div class="cta">
+        <a class="btn" href="#install">Download IPA</a>
+        <a class="btn ghost" href="#versions">See the versions</a>
+      </div>
+      <p class="meta">Install with AltStore or SideStore · iOS 15 or later · about 300 MB</p>
+    </div>
+    <div class="hero-shot"><img src="img/launcher.jpg" alt="Android Classic launcher on iPhone: version tabs m3, 1.1, 1.6, 2.1, 2.2 and a carousel of display modes"></div>
+  </div>
+</header>
+
+<main>
+  <section id="versions">
+    <div class="wrap">
+      <div class="bar"><h2>Five releases</h2><span>original Google images</span></div>
+      <div class="versions">
+        <div class="ver"><img src="img/m3.jpg" alt="Android m3 beta home screen"><div class="cap"><span class="num">m3</span><span class="code">Beta</span><span class="small">Nov 2007 · Linux 2.6.23</span></div></div>
+        <div class="ver"><img src="img/white-11.jpg" alt="Android 1.1 home screen with analog clock"><div class="cap"><span class="num">1.1</span><span class="code">Petit Four</span><span class="small">Feb 2009 · API 2</span></div></div>
+        <div class="ver"><img src="img/donut.jpg" alt="Android 1.6 home screen with Google search bar"><div class="cap"><span class="num">1.6</span><span class="code">Donut</span><span class="small">Sep 2009 · API 4</span></div></div>
+        <div class="ver"><img src="img/eclair.jpg" alt="Android 2.1 home screen"><div class="cap"><span class="num">2.1</span><span class="code">Eclair</span><span class="small">Jan 2010 · API 7</span></div></div>
+        <div class="ver"><img src="img/froyo.jpg" alt="Android 2.2 home screen with launcher dock"><div class="cap"><span class="num">2.2</span><span class="code">Froyo</span><span class="small">May 2010 · API 8</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="bar"><h2>Features</h2><span>what the app does</span></div>
+      <div class="features">
+        <div class="feat"><h3><i></i>Real Android, not a mock-up</h3><p>Every pixel comes from Android itself: the emulator runs the original kernel and system images instruction by instruction.</p></div>
+        <div class="feat"><h3><i></i>Six ways to show it</h3><p>The white QWERTY phone, the red 2007 emulator skin, a touch keyboard, or full screen with side or bottom keys.</p></div>
+        <div class="feat"><h3><i></i>Keep it running</h3><p>Go back to the main menu while Android stays on, return later, or power it off and boot another version.</p></div>
+        <div class="feat"><h3><i></i>Virtual SD card</h3><p>From 64 MB to 32 GB, one per version or shared. Browse its files, save screenshots out, drop files in.</p></div>
+        <div class="feat"><h3><i></i>Install APKs</h3><p>Pick an <code>.apk</code> in the Files app and it is copied to the card and installed with <code>pm install</code>.</p></div>
+        <div class="feat"><h3><i></i>iPhone camera to Gallery</h3><p>Take a photo with the iPhone and it shows up in Android's Gallery, scaled for the phones of the time.</p></div>
+        <div class="feat"><h3><i></i>Root terminal</h3><p>A shell straight into Android with one-tap commands: version, installed apps, processes, storage, logs.</p></div>
+        <div class="feat"><h3><i></i>Correct clock</h3><p>A virtual real-time clock sets the time; for the m3 beta, which has none, the emulator writes it into the kernel.</p></div>
+        <div class="feat"><h3><i></i>Always charged</h3><p>A virtual battery reports 100% on the charger, so 1.6 and later never ask you to plug in.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="bar"><h2>Screens</h2><span>iPhone 17 Pro · simulator</span></div>
+      <div class="gallery">
+        <figure class="shot"><img src="img/white-21.jpg" alt="White QWERTY phone running Android 2.1"><figcaption><b>White Phone</b>Android 2.1 Eclair in the QWERTY skin</figcaption></figure>
+        <figure class="shot"><img src="img/menu.jpg" alt="In-emulator menu with Main Menu, Terminal and Power Off"><figcaption><b>Emulator menu</b>Main Menu, Terminal, SD Card, Power Off</figcaption></figure>
+        <figure class="shot"><img src="img/sdcard.jpg" alt="SD card settings with sizes from 64 MB to 32 GB"><figcaption><b>SD Card</b>Size, per-version cards, file browser</figcaption></figure>
+        <figure class="shot"><img src="img/terminal.jpg" alt="Terminal showing the Android kernel log"><figcaption><b>Terminal</b>Android's own root shell</figcaption></figure>
+        <figure class="shot wide"><img src="img/red-skin.jpg" alt="Red phone skin from the 2007 Android emulator with keyboard"><figcaption><b>Red Phone</b>The skin of the 2007 SDK emulator, keyboard included</figcaption></figure>
+        <figure class="shot wide"><img src="img/keys.jpg" alt="Touch keyboard and bottom key bar in black glass style"><figcaption><b>Keyboard and Bottom Keys</b>Black glass keys in the style of 2010 HTC phones</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="bar"><h2>How it works</h2><span>no QEMU inside</span></div>
+      <div class="how">
+        <div>
+          <p>The app contains a small emulator written in C. It plays the part of an <strong>ARM926EJ-S</strong> processor (ARMv5TE, ARM and Thumb, with an MMU) and of <strong>goldfish</strong>, the virtual board Google built for its SDK emulator.</p>
+          <p>The devices were read out of the kernels themselves: interrupt controller, timer, framebuffer, keyboard and touch, NAND flash, RTC, battery and the SD controller. The 2007 beta numbers its NAND commands one lower than later releases, and the emulator handles both.</p>
+          <p>The same core runs as a Mac app, as a full-screen system on a Raspberry Pi with a touch screen, and on iPhone.</p>
+        </div>
+<pre class="term"><span class="dim">Linux version 2.6.23-gcc3bc3b4 (arve@arvelnx.corp.google.com)</span>
+CPU: ARM926EJ-S [41069265] revision 5 (ARMv5TEJ)
+Machine: Goldfish
+goldfish_new_pdev goldfish_fb at ff013000 irq 11
+goldfish nand dev0: size 1ea0000, page 2048, extra 64
+mmcblk0: mmc0:e624 SU02G 512 MiB
+init: HOW ARE YOU GENTLEMEN
+<span class="dim"># </span>getprop ro.build.version.release
+2.2</pre>
+      </div>
+    </div>
+  </section>
+
+  <section id="install">
+    <div class="wrap">
+      <div class="bar"><h2>Install</h2><span>AltStore · SideStore</span></div>
+      <ol class="steps">
+        <li><h3>Get the IPA</h3><p>Download <code>AndroidClassic.ipa</code> from the Releases page of the project on GitHub.</p></li>
+        <li><h3>Open it in AltStore</h3><p>Share the file to AltStore or SideStore. It signs the app with your own Apple ID.</p></li>
+        <li><h3>Pick and start</h3><p>Choose a version and a display, tap Start. The first boot takes one to three minutes.</p></li>
+      </ol>
+      <p class="note" style="margin-top:16px"><strong>About the Android images.</strong> The system images belong to Google and come from the Android SDK under its license. The emulator code is separate from them.</p>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>Android Classic · an emulator for the first Android releases</span><span>Android is a trademark of Google LLC. Not affiliated with Google.</span></div></footer>
+</body>
+</html>
