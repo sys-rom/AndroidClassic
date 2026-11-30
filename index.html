@@ -155,7 +155,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 </head>
 <body>
 
-<div class="status"><div class="wrap"><span>android classic · v1.0</span><span><b>2007 → 2010</b> · ARMv5TE</span></div></div>
+<div class="status"><div class="wrap"><span>android classic · v1.1</span><span><b>2007 → 2010</b> · ARMv5TE</span></div></div>
 
 <header class="hero">
   <div class="wrap">
@@ -169,7 +169,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
       </div>
       <p class="meta">Install with AltStore or SideStore · iOS 15 or later · about 300 MB</p>
     </div>
-    <div class="hero-shot"><img src="img/launcher.jpg" alt="Android Classic launcher on iPhone: version tabs m3, 1.1, 1.6, 2.1, 2.2 and a carousel of display modes"></div>
+    <div class="hero-shot"><img src="img/launcher.jpg" alt="Android Classic launcher on iPhone: version tabs m3, 1.1, 1.6, 2.1, 2.2 and the QWERTY Phone skin in the display carousel"></div>
   </div>
 </header>
 
@@ -192,12 +192,16 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
       <div class="bar"><h2>Features</h2><span>what the app does</span></div>
       <div class="features">
         <div class="feat"><h3><i></i>Real Android, not a mock-up</h3><p>Every pixel comes from Android itself: the emulator runs the original kernel and system images instruction by instruction.</p></div>
-        <div class="feat"><h3><i></i>Six ways to show it</h3><p>The white QWERTY phone, the red 2007 emulator skin, a touch keyboard, or full screen with side or bottom keys.</p></div>
+        <div class="feat"><h3><i></i>Phones of the era</h3><p>Two phones drawn from scratch: a touch phone with capacitive keys and a trackball, and a QWERTY messenger phone with a d-pad, trackball and thumb keyboard.</p></div>
+        <div class="feat"><h3><i></i>Seven ways to show it</h3><p>The two new phones, the white and red skins of the Google SDK, a glass keyboard, a navigation bar, or Android alone on the whole screen.</p></div>
+        <div class="feat"><h3><i></i>Side keys that work</h3><p>Volume rocker on the left, power on the right. Before Android 2.0 the power key acts as END CALL, the way the HTC Dream did it.</p></div>
         <div class="feat"><h3><i></i>Keep it running</h3><p>Go back to the main menu while Android stays on, return later, or power it off and boot another version.</p></div>
         <div class="feat"><h3><i></i>Virtual SD card</h3><p>From 64 MB to 32 GB, one per version or shared. Browse its files, save screenshots out, drop files in.</p></div>
         <div class="feat"><h3><i></i>Install APKs</h3><p>Pick an <code>.apk</code> in the Files app and it is copied to the card and installed with <code>pm install</code>.</p></div>
         <div class="feat"><h3><i></i>Root terminal</h3><p>A shell straight into Android with one-tap commands: version, installed apps, processes, storage, logs.</p></div>
         <div class="feat"><h3><i></i>Correct clock</h3><p>A virtual real-time clock sets the time; for the m3 beta, which has none, the emulator writes it into the kernel.</p></div>
+        <div class="feat"><h3><i></i>Factory reset</h3><p>Wipe one version or all of them from the Tools menu. Apps and settings go, the SD card stays.</p></div>
+        <div class="feat"><h3><i></i>Mac and Raspberry Pi too</h3><p>The same emulator runs as a Mac app and as a full-screen system on a Raspberry Pi with a touch screen.</p></div>
         <div class="feat"><h3><i></i>Always charged</h3><p>A virtual battery reports 100% on the charger, so 1.6 and later never ask you to plug in.</p></div>
       </div>
     </div>
@@ -207,12 +211,13 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
     <div class="wrap">
       <div class="bar"><h2>Screens</h2><span>iPhone 17 Pro · simulator</span></div>
       <div class="gallery">
-        <figure class="shot"><img src="img/white-21.jpg" alt="White QWERTY phone running Android 2.1"><figcaption><b>White Phone</b>Android 2.1 Eclair in the QWERTY skin</figcaption></figure>
+        <figure class="shot"><img src="img/touch-phone.jpg" alt="Touch Phone skin running Android 2.1, with Back, Menu, Home and Search keys and a trackball"><figcaption><b>Touch Phone</b>Android 2.1 Eclair, capacitive keys and trackball</figcaption></figure>
+        <figure class="shot"><img src="img/qwerty-phone.jpg" alt="QWERTY Phone skin with a trackball in a chrome d-pad and a thumb keyboard with frets"><figcaption><b>QWERTY Phone</b>Trackball in a chrome d-pad, keyboard with frets</figcaption></figure>
+        <figure class="shot"><img src="img/white-21.jpg" alt="White QWERTY phone running Android 2.1"><figcaption><b>White Phone</b>Android 2.1 Eclair in the SDK QWERTY skin</figcaption></figure>
         <figure class="shot"><img src="img/menu.jpg" alt="In-emulator menu with Main Menu, Terminal and Power Off"><figcaption><b>Emulator menu</b>Main Menu, Terminal, SD Card, Power Off</figcaption></figure>
         <figure class="shot"><img src="img/sdcard.jpg" alt="SD card settings with sizes from 64 MB to 32 GB"><figcaption><b>SD Card</b>Size, per-version cards, file browser</figcaption></figure>
         <figure class="shot"><img src="img/terminal.jpg" alt="Terminal showing the Android kernel log"><figcaption><b>Terminal</b>Android's own root shell</figcaption></figure>
         <figure class="shot wide"><img src="img/red-skin.jpg" alt="Red phone skin from the 2007 Android emulator with keyboard"><figcaption><b>Red Phone</b>The skin of the 2007 SDK emulator, keyboard included</figcaption></figure>
-        <figure class="shot wide"><img src="img/keys.jpg" alt="Touch keyboard and bottom key bar in black glass style"><figcaption><b>Keyboard and Bottom Keys</b>Black glass keys in the style of 2010 HTC phones</figcaption></figure>
       </div>
     </div>
   </section>
@@ -254,13 +259,13 @@ init: HOW ARE YOU GENTLEMEN
 
 <footer><div class="wrap"><span>Android Classic · an emulator for the first Android releases</span><span>Android is a trademark of Google LLC. Not affiliated with Google.</span></div></footer>
 <script>
-/* On GitHub Pages (nick.github.io/repo) build the link to this repository's Releases page */
+/* On GitHub Pages (nick.github.io/repo) link the download buttons to this repository's Releases page */
 (function () {
   var h = location.hostname, m = h.match(/^([^.]+)\.github\.io$/i);
   if (!m) return;
-  var user = m[1], seg = location.pathname.split('/').filter(Boolean)[0];
+  var seg = location.pathname.split('/').filter(Boolean)[0];
   var repo = seg && seg !== 'index.html' ? seg : h;
-  var url = 'https://github.com/' + user + '/' + repo + '/releases/latest';
+  var url = 'https://github.com/' + m[1] + '/' + repo + '/releases/latest';
   document.querySelectorAll('#dl, a.rel').forEach(function (a) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; });
 })();
 </script>
