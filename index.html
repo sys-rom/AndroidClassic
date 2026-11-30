@@ -164,7 +164,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
       <h1><span class="g">android</span> <span class="l">classic</span></h1>
       <p class="lede">The first releases of Android, running on your iPhone. From the <strong>m3 beta of November 2007</strong> to <strong>2.2 Froyo</strong>, booted from Google's original system images inside an emulator written from scratch.</p>
       <div class="cta">
-        <a class="btn" href="#install">Download IPA</a>
+        <a class="btn" id="dl" href="#install">Download IPA</a>
         <a class="btn ghost" href="#versions">See the versions</a>
       </div>
       <p class="meta">Install with AltStore or SideStore · iOS 15 or later · about 300 MB</p>
@@ -244,7 +244,7 @@ init: HOW ARE YOU GENTLEMEN
     <div class="wrap">
       <div class="bar"><h2>Install</h2><span>AltStore · SideStore</span></div>
       <ol class="steps">
-        <li><h3>Get the IPA</h3><p>Download <code>AndroidClassic.ipa</code> from the Releases page of the project on GitHub.</p></li>
+        <li><h3>Get the IPA</h3><p>Download <code>AndroidClassic.ipa</code> from the <a class="rel" href="#install">Releases page</a> of the project on GitHub.</p></li>
         <li><h3>Open it in AltStore</h3><p>Share the file to AltStore or SideStore. It signs the app with your own Apple ID.</p></li>
         <li><h3>Pick and start</h3><p>Choose a version and a display, tap Start. The first boot takes one to three minutes.</p></li>
       </ol>
@@ -254,5 +254,16 @@ init: HOW ARE YOU GENTLEMEN
 </main>
 
 <footer><div class="wrap"><span>Android Classic · an emulator for the first Android releases</span><span>Android is a trademark of Google LLC. Not affiliated with Google.</span></div></footer>
+<script>
+/* On GitHub Pages (nick.github.io/repo) build the link to this repository's Releases page */
+(function () {
+  var h = location.hostname, m = h.match(/^([^.]+)\.github\.io$/i);
+  if (!m) return;
+  var user = m[1], seg = location.pathname.split('/').filter(Boolean)[0];
+  var repo = seg && seg !== 'index.html' ? seg : h;
+  var url = 'https://github.com/' + user + '/' + repo + '/releases/latest';
+  document.querySelectorAll('#dl, a.rel').forEach(function (a) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; });
+})();
+</script>
 </body>
 </html>
